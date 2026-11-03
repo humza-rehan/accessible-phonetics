@@ -1,0 +1,43 @@
+IPA Phonetic Symbols add-on - test transcriptions (Received Pronunciation)
+==========================================================================
+After installing the add-on, read this file with NVDA. Arrow down line by
+line, or read the whole thing. Each line shows an English word, then its RP
+transcription. Listen to how NVDA now names each phonetic symbol.
+
+--- Consonants NVDA could not read before ---
+thing    ->  θɪŋ
+this     ->  ðɪs
+ship     ->  ʃɪp
+vision   ->  ˈvɪʒən
+sing     ->  sɪŋ
+church   ->  tʃɜːtʃ
+judge    ->  dʒʌdʒ
+
+--- Vowels ---
+see      ->  siː
+sit      ->  sɪt
+cat      ->  kæt
+father   ->  ˈfɑːðə
+hot      ->  hɒt
+thought  ->  θɔːt
+put      ->  pʊt
+moon     ->  muːn
+cup      ->  kʌp
+bird     ->  bɜːd
+about    ->  əˈbaʊt
+
+--- Diphthongs ---
+day      ->  deɪ
+my       ->  maɪ
+boy      ->  bɔɪ
+now      ->  naʊ
+go       ->  ɡəʊ
+here     ->  hɪə
+hair     ->  heə
+tour     ->  tʊə
+
+--- Whole-inventory check (every symbol the add-on names) ---
+consonants:  ŋ θ ð ʃ ʒ tʃ dʒ ɡ ɹ
+vowels:      ɪ æ ɑː ɒ ɔː ʊ uː ʌ ɜː ə iː
+diphthongs:  eɪ aɪ ɔɪ aʊ əʊ ɪə eə ʊə
+stress:      ˈ ˌ

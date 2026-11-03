@@ -1,0 +1,17 @@
+Consonants (24):
+p  b  t  d  k  g  m  n  ŋ  f  v  θ  ð  s  z  ʃ  ʒ  h  tʃ  dʒ  l  r  j  w
+
+Monophthongs (12):
+iː  ɪ  e  æ  ɑː  ɒ  ɔː  ʊ  uː  ʌ  ɜː  ə
+
+Diphthongs (8):
+eɪ  aɪ  ɔɪ  aʊ  əʊ  ɪə  eə  ʊə
+
+Stress marks (2):
+ˈ  ˌ
+
+Weak vowels (2), typed with AltGr:
+i (the end of happy)  u (thank you)
+
+General American additions (8), typed with AltGr:
+ɛ  oʊ  ɝ  ɚ  ɾ  ʔ  ʍ  ̩ (syllabic mark, typed after its consonant: n̩)

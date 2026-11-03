@@ -1,0 +1,87 @@
+#locale/en/symbols-ipa.dic
+#IPA phonetic symbols for Received Pronunciation (RP), General American and the
+#narrower symbols found in dictionaries and phonetics courses.
+#Part of the Accessible Phonetics project.
+#
+#NVDA add-on symbol dictionaries support ONLY single-character symbols: the
+#add-on loader is called with allowComplexSymbols=False, so a complexSymbols
+#section would be rejected line by line. Multi-character phonemes - the
+#affricates tʃ and dʒ, the long vowels iː ɑː ɔː uː ɜː, and the diphthongs -
+#are therefore read here as their component symbols (for example tʃ reads as
+#"t" + "esh"). Clean single-name readback of those phonemes is the job of the
+#trainer app (spoken per keystroke) and the fluent-playback component (spoken
+#as a whole word).
+#
+#Plain Latin letters used as IPA symbols (p b t d k g m n f v s z h l r w j,
+#and the vowel letters e, a, i, u) are intentionally left alone so normal
+#English text is never disturbed - NVDA already voices those letters.
+#
+#Fields per line, tab-separated:  identifier <TAB> replacement <TAB> level <TAB> preserve
+#  level "none"    = always spoken (at every symbol-level setting).
+#  preserve "never" = replace the glyph entirely; do not send it to the synth.
+
+symbols:
+#--- Single-character consonants ---
+ŋ	eng	none	never
+θ	theta	none	never
+ð	eth	none	never
+ʃ	esh	none	never
+ʒ	ezh	none	never
+#--- Single-character vowels ---
+ɪ	short i	none	never
+æ	ash	none	never
+ɑ	ah	none	never
+ɒ	short o	none	never
+ɔ	open o	none	never
+ʊ	short oo	none	never
+ʌ	short u	none	never
+ɜ	er	none	never
+ə	schwa	none	never
+#--- Length and stress marks ---
+ː	long	none	never
+ˈ	primary stress	none	never
+ˌ	secondary stress	none	never
+#--- Alternative IPA glyph forms sometimes used in course materials ---
+#Script g (U+0261) and turned r (U+0279) mean the same sounds as the plain
+#ASCII letters g and r, but NVDA would otherwise read their Unicode names.
+ɡ	g	none	never
+ɹ	r	none	never
+ʧ	ch sound	none	never
+ʤ	jam sound	none	never
+ʦ	t s	none	never
+ʣ	d z	none	never
+#--- Narrower symbols, as in dictionaries and phonetics courses ---
+ɫ	dark l	none	never
+ɐ	turned a	none	never
+ɘ	reversed e	none	never
+ɨ	barred i	none	never
+ᵻ	barred small i	none	never
+ᵿ	barred small u	none	never
+ʉ	barred u	none	never
+ɵ	barred o	none	never
+ɞ	closed reversed epsilon	none	never
+ɻ	retroflex r	none	never
+ʀ	uvular r	none	never
+ʁ	inverted r	none	never
+ʋ	v with hook	none	never
+ɣ	voiced velar fricative	none	never
+ᵊ	small schwa	none	never
+ʳ	small r	none	never
+ʰ	aspirated	none	never
+ʷ	labialised	none	never
+ʲ	palatalised	none	never
+ˑ	half long	none	never
+̃	nasalised	none	never
+̥	voiceless	none	never
+̍	syllabic	none	never
+͡	tie	none	never
+͜	tie	none	never
+꞉	long	none	never
+#--- General American symbols (US course materials) ---
+ɛ	epsilon	none	never
+ɝ	stressed schwar	none	never
+ɚ	schwar	none	never
+ɾ	flap	none	never
+ʔ	glottal stop	none	never
+ʍ	voiceless w	none	never
+̩	syllabic	none	never

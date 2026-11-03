@@ -1,0 +1,81 @@
+# Accessible Phonetics for NVDA
+
+By Humza Rehan. Built by blind users, for blind users.
+
+Accessible Phonetics is an add-on for the NVDA screen reader. It lets you type, read and hear the International Phonetic Alphabet (IPA). It covers the 44 sounds of British English, known as Received Pronunciation or RP. It also supports American English.
+
+On this page, a transcription means a word written in IPA, such as /ʃɪp/ for ship.
+
+## What it does
+
+- **Phonetic keyboard.** Your normal keys type IPA symbols. You turn it on and off with one command. It works wherever you can type, including Microsoft Word, and there is nothing else to install.
+- **Symbol names.** NVDA says each IPA symbol by name, such as esh for ʃ and schwa for ə. This is always on, in every program, with every synthesizer.
+- **Whole words.** Press Space after you type a transcription, and you hear it as a real word. Type /ʃɪp/ and you hear "ship".
+- **Fluent reading.** Hear the transcriptions in a document as words, not as lists of symbols.
+- **Trainer.** Learn the keyboard and practise transcription by ear, from your first key to full paragraphs.
+
+## What you need
+
+- Windows 10 or 11.
+- NVDA 2024.4 or newer. Tested on NVDA 2026.3.
+- To hear whole words, NVDA must be using eSpeak or IBM TTS (also called Eloquence). eSpeak comes with NVDA, so this works straight away. IBM TTS sounds more natural, but it needs its own add-on, NVDA-IBMTTS-Driver by David CM.
+
+Typing and symbol names work with any synthesizer.
+
+## How to install
+
+1. Download the add-on file from the [newest release](https://github.com/humza-rehan/accessible-phonetics/releases/latest). Its name ends in .nvda-addon.
+2. Find the file and press Enter on it.
+3. NVDA asks if you want to install it. Choose Yes, then let NVDA restart.
+
+That is all. You do not need to change any settings.
+
+## Try it now
+
+1. Open Notepad.
+2. Press NVDA+Alt+I. NVDA says "Phonetic keyboard on".
+3. Press AltGr+S, then I, then P. NVDA says "esh", "short i" and "p". AltGr is the Alt key on the right of the space bar.
+4. Press Space. You hear the word "ship".
+5. Press NVDA+Alt+I again. NVDA says "Phonetic keyboard off", and your keys are back to normal.
+
+To learn the rest, press NVDA+Alt+P to open the trainer, and start with Level 1. It is the fastest way to learn the keyboard.
+
+## Main commands
+
+The NVDA key is usually Insert or Caps Lock.
+
+- NVDA+Alt+I: turn the phonetic keyboard on or off.
+- NVDA+Alt+P: open the trainer (P for practice). It is also in the NVDA menu, under Tools.
+- NVDA+Alt+F: turn fluent reading on or off.
+- NVDA+Alt+A: switch playback between British and American English.
+- NVDA+Alt+U: free keys that feel stuck (U for unstick). You should rarely need this.
+
+## The full guide
+
+Read the [full guide as plain text](https://raw.githubusercontent.com/humza-rehan/accessible-phonetics/main/release-docs/ReadMe%20-%20Install%20and%20User%20Guide.txt). It covers the whole keyboard layout, fluent reading, the trainer, American English and solving problems.
+
+Once the add-on is installed, the same guide is in NVDA. Open the NVDA menu, then Tools, then Add-on Store. On the Installed add-ons tab, select Accessible Phonetics, open the Actions menu, and choose Help.
+
+## Reporting a problem
+
+Email Humza Rehan at [humzarehan56@gmail.com](mailto:humzarehan56@gmail.com), or [open an issue](https://github.com/humza-rehan/accessible-phonetics/issues) here. Say which program you were in, whether the phonetic keyboard was on, and which keys you pressed. The full guide explains how to copy the NVDA log, which helps show what went wrong.
+
+## For developers
+
+The add-on's code is in the addon folder, and its tests are in the test folder. The tests need only Python, because they use stand-ins for NVDA.
+
+To run the tests:
+
+```
+python -X utf8 -B -m unittest discover -s test -p "test_*_regressions.py"
+```
+
+To build the add-on, run this in Windows. The file appears in the build folder.
+
+```
+powershell -ExecutionPolicy Bypass -File build-addon.ps1
+```
+
+## Licence
+
+Copyright (C) 2026 Humza Rehan. Accessible Phonetics is free software under the GNU General Public License, version 2. See the [LICENSE](LICENSE) file.

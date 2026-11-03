@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Accessible Phonetics for NVDA</title>
+</head>
+<body>
+<h1>Accessible Phonetics for NVDA</h1>
+<p>By Humza Rehan. Built by blind users, for blind users.</p>
+<p>Accessible Phonetics lets you type, read and hear the International Phonetic Alphabet (IPA) with NVDA. It covers the 44 sounds of British English, known as Received Pronunciation or RP. It also supports American English.</p>
+<p>In this guide, a transcription means a word written in IPA, such as /ʃɪp/ for ship.</p>
+
+<h2>Contents</h2>
+<ul>
+<li><a href="#what">What it does</a></li>
+<li><a href="#need">What you need</a></li>
+<li><a href="#install">How to install</a></li>
+<li><a href="#try">Try it now</a></li>
+<li><a href="#commands">Main commands</a></li>
+<li><a href="#keyboard">The phonetic keyboard</a></li>
+<li><a href="#layout">The keyboard layout</a></li>
+<li><a href="#fluent">Fluent reading</a></li>
+<li><a href="#trainer">The trainer</a></li>
+<li><a href="#american">American English</a></li>
+<li><a href="#problems">Solving problems</a></li>
+<li><a href="#report">Reporting a problem</a></li>
+<li><a href="#credits">Credits and licence</a></li>
+</ul>
+
+<h2 id="what">What it does</h2>
+<ul>
+<li><strong>Phonetic keyboard.</strong> Your normal keys type IPA symbols. You turn it on and off with one command. It works wherever you can type, including Microsoft Word, and there is nothing else to install.</li>
+<li><strong>Symbol names.</strong> NVDA says each IPA symbol by name, such as esh for ʃ and schwa for ə. This is always on, in every program, with every synthesizer.</li>
+<li><strong>Whole words.</strong> Press Space after you type a transcription, and you hear it as a real word. Type /ʃɪp/ and you hear "ship".</li>
+<li><strong>Fluent reading.</strong> Hear the transcriptions in a document as words, not as lists of symbols.</li>
+<li><strong>Trainer.</strong> Learn the keyboard and practise transcription by ear, from your first key to full paragraphs.</li>
+</ul>
+
+<h2 id="need">What you need</h2>
+<ul>
+<li>Windows 10 or 11.</li>
+<li>NVDA 2024.4 or newer. Tested on NVDA 2026.3.</li>
+<li>To hear whole words, NVDA must be using eSpeak or IBM TTS (also called Eloquence). This includes fluent reading and the trainer's listening levels. eSpeak comes with NVDA, so this works straight away. IBM TTS sounds more natural, but it needs its own add-on, NVDA-IBMTTS-Driver by David CM.</li>
+</ul>
+<p>Typing and symbol names work with any synthesizer.</p>
+
+<h2 id="install">How to install</h2>
+<ol>
+<li>Check your NVDA version. Open the NVDA menu, then Help, then About. If it is older than 2024.4, update it first: NVDA menu, Help, Check for update.</li>
+<li>Download the add-on file from <a href="https://github.com/humza-rehan/accessible-phonetics/releases/latest">https://github.com/humza-rehan/accessible-phonetics/releases/latest</a>. Its name ends in .nvda-addon. If you already have the file, skip this step.</li>
+<li>Find the file and press Enter on it.</li>
+<li>NVDA asks if you want to install it. Choose Yes, then let NVDA restart.</li>
+</ol>
+<p>That is all. You do not need to change any settings.</p>
+
+<h2 id="try">Try it now</h2>
+<ol>
+<li>Open Notepad.</li>
+<li>Press NVDA+Alt+I. NVDA says "Phonetic keyboard on".</li>
+<li>Press AltGr+S, then I, then P. NVDA says "esh", "short i" and "p". AltGr is the Alt key on the right of the space bar.</li>
+<li>Press Space. You hear the word "ship".</li>
+<li>Press NVDA+Alt+I again. NVDA says "Phonetic keyboard off", and your keys are back to normal.</li>
+</ol>
+<p>To learn the rest, press NVDA+Alt+P to open the trainer, and start with Level 1. It is the fastest way to learn the keyboard.</p>
+
+<h2 id="commands">Main commands</h2>
+<p>The NVDA key is usually Insert or Caps Lock.</p>
+<ul>
+<li>NVDA+Alt+I: turn the phonetic keyboard on or off.</li>
+<li>NVDA+Alt+P: open the trainer (P for practice). It is also in the NVDA menu, under Tools.</li>
+<li>NVDA+Alt+F: turn fluent reading on or off.</li>
+<li>NVDA+Alt+A: switch playback between British and American English.</li>
+<li>NVDA+Alt+U: free keys that feel stuck (U for unstick). You should rarely need this.</li>
+</ul>
+<p>To change these keys, open the NVDA menu, then Preferences, then Input gestures, and look under Accessible Phonetics.</p>
+
+<h2 id="keyboard">The phonetic keyboard</h2>
+<p>Press NVDA+Alt+I to turn it on or off. While it is on:</p>
+<ul>
+<li>NVDA says the name of each symbol as you type it.</li>
+<li>Space or Enter plays the word you just typed.</li>
+<li>Backspace deletes the last symbol and says its name. If text is selected, it deletes the selection and says "selection deleted".</li>
+</ul>
+
+<h3>Where your keys stay normal</h3>
+<p>Even with the keyboard on, keys work as usual in these places:</p>
+<ul>
+<li>Password fields. You type ordinary letters and NVDA says nothing, so your password is never read out.</li>
+<li>Browse mode, such as when you read a web page. H still jumps to the next heading, and Enter still opens a link. Inside an edit field on the page, you type IPA.</li>
+<li>Menus, buttons, lists and tabs. Y still presses a Yes button, and letters still move through a list.</li>
+</ul>
+
+<h3>One thing to watch</h3>
+<p>While the keyboard is on, Alt or Control+Alt with a letter can type a symbol instead of doing its usual job. For example, Alt+F does not open the File menu, and Control+Alt+N does not restart NVDA. Turn the keyboard off first.</p>
+
+<h2 id="layout">The keyboard layout</h2>
+<p>The keys below work while the phonetic keyboard is on. The symbol is at the end of each line.</p>
+
+<h3>Plain keys</h3>
+<p>P, B, T, D, K, G, M, N, F, V, S, Z, H, L, R and W type the sounds you would expect.</p>
+<ul>
+<li>A: ash, as in cat (æ)</li>
+<li>E: e, as in bed (e)</li>
+<li>I: short i, as in sit (ɪ)</li>
+<li>O: short o, as in hot (ɒ)</li>
+<li>U: short u, as in cup (ʌ)</li>
+<li>Y: the yes sound, as in yes (j)</li>
+<li>J: the jam sound, as in jam (dʒ)</li>
+</ul>
+<p>C, Q and X have no sound of their own, so they type the ordinary letters.</p>
+
+<h3>Shift keys: long vowels and diphthongs</h3>
+<ul>
+<li>Shift+A: long ah, as in father (ɑː)</li>
+<li>Shift+E: long e, as in see (iː)</li>
+<li>Shift+U: long oo, as in moon (uː)</li>
+<li>Shift+Q: long aw, as in thought (ɔː)</li>
+<li>Shift+R: long er, as in bird (ɜː)</li>
+<li>Shift+X: schwa, as in about (ə)</li>
+<li>Shift+G: short oo, as in good (ʊ)</li>
+<li>Shift+D: ay sound, as in day (eɪ)</li>
+<li>Shift+I: eye sound, as in my (aɪ)</li>
+<li>Shift+B: oy sound, as in boy (ɔɪ)</li>
+<li>Shift+O: oh sound, as in go (əʊ)</li>
+<li>Shift+C: ow sound, as in now (aʊ)</li>
+<li>Shift+H: ear sound, as in here (ɪə)</li>
+<li>Shift+W: air sound, as in hair (eə)</li>
+<li>Shift+T: oor sound, as in tour (ʊə)</li>
+</ul>
+<p>Shift with any other letter types that letter's normal sound, so a stray capital never types the wrong symbol.</p>
+
+<h3>AltGr keys: special consonants and stress marks</h3>
+<p>AltGr is the Alt key on the right of the space bar. Left Alt and Control+Alt do the same job.</p>
+<ul>
+<li>AltGr+S: esh, as in ship (ʃ)</li>
+<li>AltGr+Z: ezh, as in vision (ʒ)</li>
+<li>AltGr+C: ch sound, as in chair (tʃ)</li>
+<li>AltGr+T: theta, as in thin (θ)</li>
+<li>AltGr+D: eth, as in this (ð)</li>
+<li>AltGr+N: eng, as in ring (ŋ)</li>
+<li>AltGr+I: happy vowel, as in the end of happy (i)</li>
+<li>AltGr+U: thank you vowel, as in thank you (u)</li>
+<li>AltGr+P: primary stress, typed just before the stressed syllable (ˈ)</li>
+<li>AltGr+L: secondary stress, typed just before a lightly stressed syllable (ˌ)</li>
+</ul>
+<p>The American keys are listed under American English.</p>
+
+<h3>The happy and thank you vowels</h3>
+<p>The end of happy, lazy and library is not the long e of see. Modern dictionaries write it as a plain i with no length mark: /ˈhæpi/, /ˈleɪzi/, /ˈlaɪbrəri/. Older books use short i: /ˈhæpɪ/. The u in thank you and influence works the same way: /θæŋk ju/, /ˈɪnfluəns/.</p>
+<p>These are not extra sounds. They are how books write those vowels when they are unstressed.</p>
+<p>When you arrow over a plain i or u, NVDA says the ordinary letter, because they are English letters too.</p>
+
+<h2 id="fluent">Fluent reading</h2>
+<p>Normally, NVDA reads a transcription one symbol at a time. With fluent reading, you hear it as a word. English words on the same line stay normal.</p>
+<p>Press NVDA+Alt+F to turn it on or off. To try it, turn it on and arrow down to the next line:</p>
+<p>ðɪs ɪz ə test</p>
+
+<h3>Keys while it is on</h3>
+<ul>
+<li>Up Arrow and Down Arrow: read the whole line.</li>
+<li>Control+Left Arrow and Control+Right Arrow: read one word.</li>
+<li>Page Up, Page Down, Control+Home and Control+End: read the line you land on.</li>
+<li>Say all from the caret: NVDA+Down Arrow, or NVDA+A on the laptop layout.</li>
+<li>Say all from the review cursor: Numpad Plus, or NVDA+Shift+A on the laptop layout.</li>
+<li>Selecting text: says a selected transcription as a word or line, not symbol by symbol.</li>
+<li>Left Arrow and Right Arrow: still move one character at a time, so you can check each symbol.</li>
+</ul>
+<p>Headings, links and list items are announced as usual. Programs such as Excel and PowerPoint keep their own way of announcing these keys. With a synthesizer other than eSpeak or IBM TTS, these keys read normally.</p>
+
+<h3>How it tells English from IPA</h3>
+<ul>
+<li>A word with an IPA symbol in it is played as IPA.</li>
+<li>A word inside /slashes/ or [brackets] is played as IPA.</li>
+<li>Other plain words, such as "the", "then" or "here", stay English.</li>
+<li>A whole line that could all be IPA, like the example above, is played as one transcription.</li>
+<li>A word such as Encyclopædia, or a Greek word with θ in it, is not mistaken for IPA.</li>
+</ul>
+<p>A sound with no vowel, such as /ʃ/, is spoken by its symbol name, because the voices cannot say a consonant clearly on its own. A line of single symbols, such as a chart, has a short pause after each one.</p>
+
+<h3>Other ways of writing IPA</h3>
+<p>Books and dictionaries do not all write IPA the same way. These all play correctly, as long as the word has an IPA symbol in it or sits inside slashes or brackets:</p>
+<ul>
+<li>Oxford spellings: plain a for the vowel of cat (/ˈhapi/), ʌɪ for the eye sound, ɛː for the air sound, əː for the vowel of bird, and (r) for an r you only say before a vowel (/ˈfɑːðə(r)/).</li>
+<li>Dots between syllables, as Cambridge writes them (/ˈhæp.i/).</li>
+<li>Joined symbols, such as ʧ and ʤ, and tie bars.</li>
+<li>A plain colon for length (/ʃi:p/), and an apostrophe for stress (/ɪn'fɔːm/).</li>
+<li>Words joined by a slash or a dash (/ʃɪp/-/ʃiːp/), which play as separate words.</li>
+<li>Narrower symbols, which play as the nearest sound: ɫ as l, ɐ as short u.</li>
+</ul>
+
+<h2 id="trainer">The trainer</h2>
+<p>Press NVDA+Alt+P, or open the NVDA menu, then Tools, then Accessible Phonetics trainer.</p>
+<p>Choose a level with the arrow keys and press Enter. Each level unlocks when you clear the one before it. Your progress is saved automatically.</p>
+<p>You never need to turn the phonetic keyboard on or off in the trainer. It turns on for questions you answer in IPA, and off for listening questions you answer in English. When you leave the trainer, the keyboard goes back to how you had it.</p>
+
+<h3>The levels</h3>
+<ol>
+<li>Guided tour of every key: each key is explained, and then you press it.</li>
+<li>Key drill: press the key you are asked for, until you know them all.</li>
+<li>Small words: type the transcription of short words.</li>
+<li>Word recognition: listen to a transcription and type the English word.</li>
+<li>Tricky words and stress: pairs such as ship and sheep, stress marks in longer words, and the happy and thank you vowels.</li>
+<li>Minimal pair recognition: listen and tell similar words apart, such as ship and sheep.</li>
+<li>Sentences: type whole sentences, with their weak forms.</li>
+<li>Sentence recognition: listen to a sentence and type it in English.</li>
+<li>Paragraphs: type whole paragraphs.</li>
+</ol>
+<p>Words with more than one syllable need their stress mark.</p>
+<p>For the happy vowel, the trainer's answer is the modern /ˈhæpi/. It also accepts the older /ˈhæpɪ/. The long /ˈhæpiː/ counts as wrong.</p>
+
+<h3>Strictness</h3>
+<ul>
+<li>Standard: a mistake brings that question back, with extra repeats.</li>
+<li>Hardcore: one mistake starts the level again.</li>
+</ul>
+<p>The guided tour never counts mistakes against you.</p>
+
+<h3>Explore mode and Exam mode</h3>
+<p>Both are buttons in the trainer window.</p>
+<ul>
+<li>Explore mode: press any key to hear its symbol, its key and example words. There is no score.</li>
+<li>Exam mode: 20 mixed questions, timed and scored, with no hints.</li>
+</ul>
+
+<h3>Keys inside a session</h3>
+<ul>
+<li>F1: repeat the question.</li>
+<li>F2: hear the audio again.</li>
+<li>Enter: submit your answer.</li>
+<li>Escape: close the session.</li>
+</ul>
+<p>In the guided tour and the key drill, you do not need Enter. Your key is checked after a short pause.</p>
+
+<h2 id="american">American English</h2>
+<p>Press NVDA+Alt+A to switch playback between British and American English. NVDA says "Playback dialect" and the one you chose. Your choice is remembered.</p>
+<p>This only changes how transcriptions are played. Your everyday NVDA voice stays the same. With eSpeak, playback works whichever eSpeak voice you use, even one that is not English.</p>
+
+<h3>American keys</h3>
+<p>These keys type the symbols American courses use:</p>
+<ul>
+<li>AltGr+E: epsilon, as in bed (ɛ)</li>
+<li>AltGr+O: oh sound, as in go (oʊ)</li>
+<li>AltGr+R: stressed schwar, as in bird (ɝ)</li>
+<li>AltGr+X: schwar, as in butter (ɚ)</li>
+<li>AltGr+F: flap, as in writer (ɾ)</li>
+<li>AltGr+G: glottal stop, as in kitten (ʔ)</li>
+<li>AltGr+W: voiceless w, as in which (ʍ)</li>
+<li>AltGr+M: syllabic mark, typed after its consonant, as in button (bʌʔn̩)</li>
+</ul>
+
+<h3>How American books write vowels</h3>
+<p>In American mode, the add-on also understands these:</p>
+<ul>
+<li>A plain i or u is the vowel of see or zoo when it carries the stress (/ʃi/), and the weak vowel when it does not (/ˈhæpi/).</li>
+<li>A plain e or o is the vowel of day or go, inside a word that has at least one IPA symbol.</li>
+</ul>
+
+<h2 id="problems">Solving problems</h2>
+<ul>
+<li><strong>My letters still type normally.</strong> Press NVDA+Alt+I and listen for "Phonetic keyboard on". If you press it twice, it turns off again.</li>
+<li><strong>NVDA says the add-on is not compatible.</strong> Your NVDA is older than 2024.4. Update NVDA.</li>
+<li><strong>Words do not play, or NVDA says playback needs another synthesizer.</strong> Playback needs eSpeak or IBM TTS. Press NVDA+Control+S to change your synthesizer.</li>
+<li><strong>Most keys stop working, as if Alt or Control is held down.</strong> Press NVDA+Alt+U. NVDA says "Stuck modifier keys released". If that does not help, press Control+Alt+Delete, then Escape. You should not need to restart the computer.</li>
+<li><strong>I typed one consonant and pressed Space, and no word played.</strong> One consonant is not a word. IBM TTS says its name again, and eSpeak plays its sound very quietly.</li>
+<li><strong>A word such as very, mirror or America has a small break in it.</strong> This happens with IBM TTS in British mode, and it is on purpose. Without it, IBM TTS changes the vowel, so that /ˈmeri/ sounds like Mary.</li>
+<li><strong>The IBM TTS setting "Enable backquote voice tags" was switched off.</strong> Older versions of this add-on left it on by mistake, so the add-on switches it off once. If you use voice tags on purpose, turn it back on in NVDA's speech settings. The add-on will not touch it again.</li>
+<li><strong>I want to start the trainer again from Level 1.</strong> Delete the file accessiblePhonetics.json from your NVDA settings folder, which is usually %APPDATA%\nvda.</li>
+</ul>
+
+<h2 id="report">Reporting a problem</h2>
+<p>If something goes wrong, the NVDA log helps show why. The add-on writes errors to the log, but never what you type or read.</p>
+<ol>
+<li>Press NVDA+F1 to open the log. You can also open it from the NVDA menu, then Tools, then View log.</li>
+<li>Press Control+A to select it all, then Control+C to copy it.</li>
+<li>Paste it into an email or a text file.</li>
+<li>Send it to Humza Rehan at <a href="mailto:humzarehan56@gmail.com">humzarehan56@gmail.com</a> with a short note. Say which program you were in, whether the phonetic keyboard was on, and which keys you pressed.</li>
+</ol>
+
+<h2 id="credits">Credits and licence</h2>
+<p>Accessible Phonetics is by Humza Rehan, 2026. Thanks to NV Access and the NVDA project, which this add-on is built on.</p>
+<p>It is free software under the GNU General Public License, version 2. The source code is at <a href="https://github.com/humza-rehan/accessible-phonetics">https://github.com/humza-rehan/accessible-phonetics</a>.</p>
+</body>
+</html>

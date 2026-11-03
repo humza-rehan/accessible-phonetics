@@ -1,0 +1,14 @@
+# Only the add-on's source is published. This folder also holds private notes, build
+# output and other people's files, so everything stays out unless it is listed here.
+/*
+!/.gitattributes
+!/.gitignore
+!/LICENSE
+!/README.md
+!/addon/
+!/build-addon.ps1
+!/release-docs/
+!/test/
+
+__pycache__/
+*.pyc
