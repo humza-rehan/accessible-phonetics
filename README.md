@@ -24,6 +24,15 @@ Typing and symbol names work with any synthesizer.
 
 ## How to install
 
+The easiest way is the NVDA Add-on Store.
+
+1. Open the NVDA menu with NVDA+N, then go to Tools, then Add-on Store.
+2. On the Available add-ons tab, type "phonetics" in the search box.
+3. Select Accessible Phonetics, open the Actions menu, and choose Install.
+4. Close the Add-on Store, and let NVDA restart.
+
+You can also install it from a file:
+
 1. Download the add-on file from the [newest release](https://github.com/humza-rehan/accessible-phonetics/releases/latest). Its name ends in .nvda-addon.
 2. Find the file and press Enter on it.
 3. NVDA asks if you want to install it. Choose Yes, then let NVDA restart.
