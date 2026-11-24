@@ -17,13 +17,16 @@
 <li><a href="#install">How to install</a></li>
 <li><a href="#try">Try it now</a></li>
 <li><a href="#commands">Main commands</a></li>
+<li><a href="#menu">The Accessible Phonetics menu</a></li>
 <li><a href="#keyboard">The phonetic keyboard</a></li>
 <li><a href="#layout">The keyboard layout</a></li>
+<li><a href="#symbols">Symbol list</a></li>
 <li><a href="#fluent">Fluent reading</a></li>
 <li><a href="#trainer">The trainer</a></li>
 <li><a href="#american">American English</a></li>
 <li><a href="#problems">Solving problems</a></li>
 <li><a href="#report">Reporting a problem</a></li>
+<li><a href="#new">What's new</a></li>
 <li><a href="#credits">Credits and licence</a></li>
 </ul>
 
@@ -45,13 +48,22 @@
 <p>Typing and symbol names work with any synthesizer.</p>
 
 <h2 id="install">How to install</h2>
+<p>First, check your NVDA version. Open the NVDA menu, then Help, then About. If it is older than 2024.4, update it first: NVDA menu, Help, Check for update.</p>
+<p>The easiest way to install is the NVDA Add-on Store:</p>
 <ol>
-<li>Check your NVDA version. Open the NVDA menu, then Help, then About. If it is older than 2024.4, update it first: NVDA menu, Help, Check for update.</li>
+<li>Open the NVDA menu with NVDA+N, then go to Tools, then Add-on Store.</li>
+<li>On the Available add-ons tab, type "phonetics" in the search box.</li>
+<li>Select Accessible Phonetics, open the Actions menu, and choose Install.</li>
+<li>Close the Add-on Store, and let NVDA restart.</li>
+</ol>
+<p>You can also install it from a file:</p>
+<ol>
 <li>Download the add-on file from <a href="https://github.com/humza-rehan/accessible-phonetics/releases/latest">https://github.com/humza-rehan/accessible-phonetics/releases/latest</a>. Its name ends in .nvda-addon. If you already have the file, skip this step.</li>
 <li>Find the file and press Enter on it.</li>
 <li>NVDA asks if you want to install it. Choose Yes, then let NVDA restart.</li>
 </ol>
 <p>That is all. You do not need to change any settings.</p>
+<p>To open this guide again later, open the NVDA menu, then Tools, then Accessible Phonetics, and choose User guide.</p>
 
 <h2 id="try">Try it now</h2>
 <ol>
@@ -67,12 +79,21 @@
 <p>The NVDA key is usually Insert or Caps Lock.</p>
 <ul>
 <li>NVDA+Alt+I: turn the phonetic keyboard on or off.</li>
-<li>NVDA+Alt+P: open the trainer (P for practice). It is also in the NVDA menu, under Tools.</li>
+<li>NVDA+Alt+P: open the trainer (P for practice).</li>
 <li>NVDA+Alt+F: turn fluent reading on or off.</li>
 <li>NVDA+Alt+A: switch playback between British and American English.</li>
 <li>NVDA+Alt+U: free keys that feel stuck (U for unstick). You should rarely need this.</li>
 </ul>
 <p>To change these keys, open the NVDA menu, then Preferences, then Input gestures, and look under Accessible Phonetics.</p>
+
+<h2 id="menu">The Accessible Phonetics menu</h2>
+<p>Open the NVDA menu with NVDA+N, then go to Tools, then Accessible Phonetics. In it you find:</p>
+<ul>
+<li>Trainer: opens the trainer, the same as NVDA+Alt+P.</li>
+<li>User guide: opens this guide in your web browser.</li>
+<li>Report a problem: opens the project's issues page on GitHub. See <a href="#report">Reporting a problem</a> for other ways.</li>
+<li>Reset trainer progress: starts the trainer again from Level 1. It asks first, and keeps your strictness setting.</li>
+</ul>
 
 <h2 id="keyboard">The phonetic keyboard</h2>
 <p>Press NVDA+Alt+I to turn it on or off. While it is on:</p>
@@ -150,6 +171,111 @@
 <p>These are not extra sounds. They are how books write those vowels when they are unstressed.</p>
 <p>When you arrow over a plain i or u, NVDA says the ordinary letter, because they are English letters too.</p>
 
+<h2 id="symbols">Symbol list</h2>
+<p>Every symbol the add-on types, grouped by kind of sound, with its key. The first three groups are the 44 sounds of British English. The keys work while the phonetic keyboard is on.</p>
+<p class="html-only">Each group is a table. In browse mode, press T to jump to the next table. Inside a table, Control+Alt with the arrow keys moves from cell to cell.</p>
+
+<table>
+<caption>Consonants (24)</caption>
+<thead>
+<tr><th scope="col">Symbol</th><th scope="col">Key</th><th scope="col">Name</th><th scope="col">Example</th></tr>
+</thead>
+<tbody>
+<tr><td>p</td><td>P</td><td>p</td><td>pen</td></tr>
+<tr><td>b</td><td>B</td><td>b</td><td>bad</td></tr>
+<tr><td>t</td><td>T</td><td>t</td><td>tea</td></tr>
+<tr><td>d</td><td>D</td><td>d</td><td>dog</td></tr>
+<tr><td>k</td><td>K</td><td>k</td><td>cat</td></tr>
+<tr><td>g</td><td>G</td><td>g</td><td>get</td></tr>
+<tr><td>m</td><td>M</td><td>m</td><td>man</td></tr>
+<tr><td>n</td><td>N</td><td>n</td><td>now</td></tr>
+<tr><td>ŋ</td><td>AltGr+N</td><td>eng</td><td>ring</td></tr>
+<tr><td>f</td><td>F</td><td>f</td><td>fish</td></tr>
+<tr><td>v</td><td>V</td><td>v</td><td>van</td></tr>
+<tr><td>θ</td><td>AltGr+T</td><td>theta</td><td>thin</td></tr>
+<tr><td>ð</td><td>AltGr+D</td><td>eth</td><td>this</td></tr>
+<tr><td>s</td><td>S</td><td>s</td><td>see</td></tr>
+<tr><td>z</td><td>Z</td><td>z</td><td>zoo</td></tr>
+<tr><td>ʃ</td><td>AltGr+S</td><td>esh</td><td>ship</td></tr>
+<tr><td>ʒ</td><td>AltGr+Z</td><td>ezh</td><td>vision</td></tr>
+<tr><td>h</td><td>H</td><td>h</td><td>hat</td></tr>
+<tr><td>tʃ</td><td>AltGr+C</td><td>ch sound</td><td>chair</td></tr>
+<tr><td>dʒ</td><td>J</td><td>the jam sound</td><td>jam</td></tr>
+<tr><td>l</td><td>L</td><td>l</td><td>leg</td></tr>
+<tr><td>r</td><td>R</td><td>r</td><td>red</td></tr>
+<tr><td>j</td><td>Y</td><td>the yes sound</td><td>yes</td></tr>
+<tr><td>w</td><td>W</td><td>w</td><td>wet</td></tr>
+</tbody>
+</table>
+
+<table>
+<caption>Vowels (12)</caption>
+<thead>
+<tr><th scope="col">Symbol</th><th scope="col">Key</th><th scope="col">Name</th><th scope="col">Example</th></tr>
+</thead>
+<tbody>
+<tr><td>iː</td><td>Shift+E</td><td>long e</td><td>see</td></tr>
+<tr><td>ɪ</td><td>I</td><td>short i</td><td>sit</td></tr>
+<tr><td>e</td><td>E</td><td>e</td><td>bed</td></tr>
+<tr><td>æ</td><td>A</td><td>ash</td><td>cat</td></tr>
+<tr><td>ɑː</td><td>Shift+A</td><td>long ah</td><td>father</td></tr>
+<tr><td>ɒ</td><td>O</td><td>short o</td><td>hot</td></tr>
+<tr><td>ɔː</td><td>Shift+Q</td><td>long aw</td><td>thought</td></tr>
+<tr><td>ʊ</td><td>Shift+G</td><td>short oo</td><td>good</td></tr>
+<tr><td>uː</td><td>Shift+U</td><td>long oo</td><td>moon</td></tr>
+<tr><td>ʌ</td><td>U</td><td>short u</td><td>cup</td></tr>
+<tr><td>ɜː</td><td>Shift+R</td><td>long er</td><td>bird</td></tr>
+<tr><td>ə</td><td>Shift+X</td><td>schwa</td><td>about</td></tr>
+</tbody>
+</table>
+
+<table>
+<caption>Diphthongs (8)</caption>
+<thead>
+<tr><th scope="col">Symbol</th><th scope="col">Key</th><th scope="col">Name</th><th scope="col">Example</th></tr>
+</thead>
+<tbody>
+<tr><td>eɪ</td><td>Shift+D</td><td>ay sound</td><td>day</td></tr>
+<tr><td>aɪ</td><td>Shift+I</td><td>eye sound</td><td>my</td></tr>
+<tr><td>ɔɪ</td><td>Shift+B</td><td>oy sound</td><td>boy</td></tr>
+<tr><td>aʊ</td><td>Shift+C</td><td>ow sound</td><td>now</td></tr>
+<tr><td>əʊ</td><td>Shift+O</td><td>oh sound</td><td>go</td></tr>
+<tr><td>ɪə</td><td>Shift+H</td><td>ear sound</td><td>here</td></tr>
+<tr><td>eə</td><td>Shift+W</td><td>air sound</td><td>hair</td></tr>
+<tr><td>ʊə</td><td>Shift+T</td><td>oor sound</td><td>tour</td></tr>
+</tbody>
+</table>
+
+<table>
+<caption>Stress marks and weak vowels (4)</caption>
+<thead>
+<tr><th scope="col">Symbol</th><th scope="col">Key</th><th scope="col">Name</th><th scope="col">Example</th></tr>
+</thead>
+<tbody>
+<tr><td>ˈ</td><td>AltGr+P</td><td>primary stress</td><td>about /əˈbaʊt/, typed before the stressed syllable</td></tr>
+<tr><td>ˌ</td><td>AltGr+L</td><td>secondary stress</td><td>information /ˌɪnfəˈmeɪʃn/, typed before a lightly stressed syllable</td></tr>
+<tr><td>i</td><td>AltGr+I</td><td>happy vowel</td><td>happy /ˈhæpi/</td></tr>
+<tr><td>u</td><td>AltGr+U</td><td>thank you vowel</td><td>thank you /θæŋk ju/</td></tr>
+</tbody>
+</table>
+
+<table>
+<caption>American English additions (8)</caption>
+<thead>
+<tr><th scope="col">Symbol</th><th scope="col">Key</th><th scope="col">Name</th><th scope="col">Example</th></tr>
+</thead>
+<tbody>
+<tr><td>ɛ</td><td>AltGr+E</td><td>epsilon</td><td>bed</td></tr>
+<tr><td>oʊ</td><td>AltGr+O</td><td>oh sound</td><td>go</td></tr>
+<tr><td>ɝ</td><td>AltGr+R</td><td>stressed schwar</td><td>bird</td></tr>
+<tr><td>ɚ</td><td>AltGr+X</td><td>schwar</td><td>butter</td></tr>
+<tr><td>ɾ</td><td>AltGr+F</td><td>flap</td><td>writer</td></tr>
+<tr><td>ʔ</td><td>AltGr+G</td><td>glottal stop</td><td>kitten</td></tr>
+<tr><td>ʍ</td><td>AltGr+W</td><td>voiceless w</td><td>which</td></tr>
+<tr><td>n̩</td><td>AltGr+M</td><td>syllabic</td><td>button /bʌʔn̩/, typed after its consonant</td></tr>
+</tbody>
+</table>
+
 <h2 id="fluent">Fluent reading</h2>
 <p>Normally, NVDA reads a transcription one symbol at a time. With fluent reading, you hear it as a word. English words on the same line stay normal.</p>
 <p>Press NVDA+Alt+F to turn it on or off. To try it, turn it on and arrow down to the next line:</p>
@@ -189,7 +315,7 @@
 </ul>
 
 <h2 id="trainer">The trainer</h2>
-<p>Press NVDA+Alt+P, or open the NVDA menu, then Tools, then Accessible Phonetics trainer.</p>
+<p>Press NVDA+Alt+P, or open the NVDA menu, then Tools, then Accessible Phonetics, then Trainer.</p>
 <p>Choose a level with the arrow keys and press Enter. Each level unlocks when you clear the one before it. Your progress is saved automatically.</p>
 <p>You never need to turn the phonetic keyboard on or off in the trainer. It turns on for questions you answer in IPA, and off for listening questions you answer in English. When you leave the trainer, the keyboard goes back to how you had it.</p>
 
@@ -264,7 +390,7 @@
 <li><strong>I typed one consonant and pressed Space, and no word played.</strong> One consonant is not a word. IBM TTS says its name again, and eSpeak plays its sound very quietly.</li>
 <li><strong>A word such as very, mirror or America has a small break in it.</strong> This happens with IBM TTS in British mode, and it is on purpose. Without it, IBM TTS changes the vowel, so that /ˈmeri/ sounds like Mary.</li>
 <li><strong>The IBM TTS setting "Enable backquote voice tags" was switched off.</strong> Older versions of this add-on left it on by mistake, so the add-on switches it off once. If you use voice tags on purpose, turn it back on in NVDA's speech settings. The add-on will not touch it again.</li>
-<li><strong>I want to start the trainer again from Level 1.</strong> Delete the file accessiblePhonetics.json from your NVDA settings folder, which is usually %APPDATA%\nvda.</li>
+<li><strong>I want to start the trainer again from Level 1.</strong> Open the NVDA menu, then Tools, then Accessible Phonetics, and choose Reset trainer progress.</li>
 </ul>
 
 <h2 id="report">Reporting a problem</h2>
@@ -275,6 +401,19 @@
 <li>Paste it into an email or a text file.</li>
 <li>Send it to Humza Rehan at <a href="mailto:humzarehan56@gmail.com">humzarehan56@gmail.com</a> with a short note. Say which program you were in, whether the phonetic keyboard was on, and which keys you pressed.</li>
 </ol>
+<p>If you have a GitHub account, you can instead <a href="https://github.com/humza-rehan/accessible-phonetics/issues">open an issue on the project page</a> and paste the log there.</p>
+
+<h2 id="new">What's new</h2>
+<h3>Version 3.1</h3>
+<ul>
+<li>A new Accessible Phonetics menu, under Tools in the NVDA menu, with the trainer, this guide, a link for reporting problems, and a way to reset trainer progress.</li>
+<li>This guide now has a full symbol list, with the key for each symbol.</li>
+<li>This guide now explains how to install from the Add-on Store.</li>
+</ul>
+<h3>Version 3.0</h3>
+<ul>
+<li>First release in the NVDA Add-on Store.</li>
+</ul>
 
 <h2 id="credits">Credits and licence</h2>
 <p>Accessible Phonetics is by Humza Rehan, 2026. Thanks to NV Access and the NVDA project, which this add-on is built on.</p>

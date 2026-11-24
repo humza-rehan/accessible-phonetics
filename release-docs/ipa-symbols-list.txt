@@ -1,17 +1,67 @@
-Consonants (24):
-p  b  t  d  k  g  m  n  ŋ  f  v  θ  ð  s  z  ʃ  ʒ  h  tʃ  dʒ  l  r  j  w
+Every symbol Accessible Phonetics types, with its key and, where it has one, its name.
 
-Monophthongs (12):
-iː  ɪ  e  æ  ɑː  ɒ  ɔː  ʊ  uː  ʌ  ɜː  ə
+Consonants (24):
+p  P
+b  B
+t  T
+d  D
+k  K
+g  G
+m  M
+n  N
+ŋ  AltGr+N  (eng)
+f  F
+v  V
+θ  AltGr+T  (theta)
+ð  AltGr+D  (eth)
+s  S
+z  Z
+ʃ  AltGr+S  (esh)
+ʒ  AltGr+Z  (ezh)
+h  H
+tʃ  AltGr+C  (ch sound)
+dʒ  J  (the jam sound)
+l  L
+r  R
+j  Y  (the yes sound)
+w  W
+
+Vowels (12):
+iː  Shift+E  (long e)
+ɪ  I  (short i)
+e  E
+æ  A  (ash)
+ɑː  Shift+A  (long ah)
+ɒ  O  (short o)
+ɔː  Shift+Q  (long aw)
+ʊ  Shift+G  (short oo)
+uː  Shift+U  (long oo)
+ʌ  U  (short u)
+ɜː  Shift+R  (long er)
+ə  Shift+X  (schwa)
 
 Diphthongs (8):
-eɪ  aɪ  ɔɪ  aʊ  əʊ  ɪə  eə  ʊə
+eɪ  Shift+D  (ay sound)
+aɪ  Shift+I  (eye sound)
+ɔɪ  Shift+B  (oy sound)
+aʊ  Shift+C  (ow sound)
+əʊ  Shift+O  (oh sound)
+ɪə  Shift+H  (ear sound)
+eə  Shift+W  (air sound)
+ʊə  Shift+T  (oor sound)
 
-Stress marks (2):
-ˈ  ˌ
+Stress marks and weak vowels (4):
+ˈ  AltGr+P  (primary stress)
+ˌ  AltGr+L  (secondary stress)
+i  AltGr+I  (happy vowel)
+u  AltGr+U  (thank you vowel)
 
-Weak vowels (2), typed with AltGr:
-i (the end of happy)  u (thank you)
-
-General American additions (8), typed with AltGr:
-ɛ  oʊ  ɝ  ɚ  ɾ  ʔ  ʍ  ̩ (syllabic mark, typed after its consonant: n̩)
+American English additions (8):
+ɛ  AltGr+E  (epsilon)
+oʊ  AltGr+O  (oh sound)
+ɝ  AltGr+R  (stressed schwar)
+ɚ  AltGr+X  (schwar)
+ɾ  AltGr+F  (flap)
+ʔ  AltGr+G  (glottal stop)
+ʍ  AltGr+W  (voiceless w)
+n̩  AltGr+M  (syllabic)

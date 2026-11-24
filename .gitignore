@@ -7,6 +7,7 @@
 !/README.md
 !/addon/
 !/build-addon.ps1
+!/build-docs.py
 !/release-docs/
 !/test/
 

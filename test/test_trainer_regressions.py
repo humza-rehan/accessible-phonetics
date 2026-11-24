@@ -9,10 +9,12 @@ import json
 import os
 from pathlib import Path
 import random
+import sys
 import tempfile
 import types
 import unicodedata
 import unittest
+import unittest.mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -128,10 +130,26 @@ class Sizer:
         pass
 
 
+class Menu:
+    def __init__(self):
+        self.items = []
+
+    def Append(self, itemId, label, help):
+        item = types.SimpleNamespace(label=label, help=help)
+        self.items.append(item)
+        return item
+
+    def AppendSeparator(self):
+        self.items.append(None)
+
+
 class WxDouble:
     Frame = Frame
     Panel = StaticText = TextCtrl = Button = Control
     BoxSizer = Sizer
+    Menu = Menu
+    YES_NO, NO_DEFAULT, ICON_WARNING = 2, 4, 8
+    ID_YES, ID_NO = 5103, 5104
     DEFAULT_FRAME_STYLE = RESIZE_BORDER = MAXIMIZE_BOX = 1
     VERTICAL = HORIZONTAL = ALL = LEFT = RIGHT = EXPAND = TE_PROCESS_ENTER = 1
     EVT_TEXT = "text"
@@ -151,6 +169,13 @@ class WxDouble:
         self.timers = []
         self.focus = None
         self.Window = types.SimpleNamespace(FindFocus=lambda: self.focus)
+        self.dialogs = []          # (parent, message, title, style) of each question asked
+        self.dialogAnswer = self.ID_NO
+
+    def MessageDialog(self, parent, message, title, style):
+        wx = self
+        wx.dialogs.append((parent, message, title, style))
+        return types.SimpleNamespace(ShowModal=lambda: wx.dialogAnswer, Destroy=lambda: None)
 
     def CallLater(self, milliseconds, callback):
         timer = Timer(self, milliseconds, callback)
@@ -188,14 +213,15 @@ def load_trainer():
         "SessionQueue", "_keyItem", "_produce", "_produceSeq", "_recognize",
         "buildLevels", "checkAnswer", "modelAnswerSpeech", "promptSpeech",
         "SessionFrame", "TrainerFrame", "GlobalPlugin",
-        "_progressPath", "loadProgress", "saveProgress",
+        "_progressPath", "loadProgress", "saveProgress", "resetProgress", "userGuidePath",
     }
     tree = ast.parse(TRAINER.read_text(encoding="utf-8"))
     nodes = [node for node in tree.body
              if (isinstance(node, (ast.FunctionDef, ast.ClassDef)) and node.name in selected)
              or (isinstance(node, ast.Assign)
                  and any(isinstance(target, ast.Name)
-                         and target.id in ("EXPLORE_LOOKUP", "PROMPT_WRAP", "PROGRESS_FILE")
+                         and target.id in ("EXPLORE_LOOKUP", "PROMPT_WRAP", "PROGRESS_FILE",
+                                           "ISSUES_URL", "RESET_QUESTION")
                          for target in node.targets))]
     spoken, played, errors = [], [], []
     wx = WxDouble()
@@ -214,18 +240,27 @@ def load_trainer():
             pass
         def terminate(self, *args, **kwargs):
             pass
-    menu = types.SimpleNamespace(items=[], bindings=[], unbound=[])
-    def append(itemId, label, help):
-        item = types.SimpleNamespace(label=label, help=help)
+    # menu.items: what the add-on put in NVDA's Tools menu.
+    menu = types.SimpleNamespace(items=[], bindings=[], unbound=[], popups=[])
+    def appendSubMenu(submenu, label, help):
+        item = types.SimpleNamespace(label=label, help=help, submenu=submenu)
         menu.items.append(item)
         return item
     sysTrayIcon = types.SimpleNamespace(
-        toolsMenu=types.SimpleNamespace(Append=append, Remove=menu.items.remove),
+        toolsMenu=types.SimpleNamespace(AppendSubMenu=appendSubMenu, DestroyItem=menu.items.remove),
         Bind=lambda event, handler, item: menu.bindings.append((event, handler, item)),
         Unbind=lambda event, handler=None, source=None: menu.unbound.append((event, handler, source)))
+    mainFrame = types.SimpleNamespace(
+        sysTrayIcon=sysTrayIcon,
+        prePopup=lambda: menu.popups.append("pre"),
+        postPopup=lambda: menu.popups.append("post"))
+    # Real os.path, but opening a file or web page is only recorded.
+    started = []
+    fakeOs = types.SimpleNamespace(path=os.path, pardir=os.pardir, startfile=started.append)
     namespace = {
+        "__file__": str(TRAINER), "started": started,
         "unicodedata": unicodedata, "random": random.Random(0), "data": data,
-        "PHONEME_NAMES": names, "wx": wx, "json": json, "os": os,
+        "PHONEME_NAMES": names, "wx": wx, "json": json, "os": fakeOs,
         "globalVars": types.SimpleNamespace(appArgs=types.SimpleNamespace(configPath=tempfile.mkdtemp())),
         "speech": types.SimpleNamespace(speakMessage=spoken.append),
         "ipaPlayback": types.SimpleNamespace(
@@ -233,7 +268,7 @@ def load_trainer():
         "ipaKeyboard": keyboard,
         "log": types.SimpleNamespace(error=lambda *args, **kwargs: errors.append((args, kwargs))),
         "globalPluginHandler": types.SimpleNamespace(GlobalPlugin=BasePlugin),
-        "gui": types.SimpleNamespace(mainFrame=types.SimpleNamespace(sysTrayIcon=sysTrayIcon)),
+        "gui": types.SimpleNamespace(mainFrame=mainFrame),
         "ui": types.SimpleNamespace(message=spoken.append),
         "menu": menu,
     }
@@ -682,33 +717,115 @@ class TrainerRegressions(unittest.TestCase):
         frame.speakPrompt()
         self.assertEqual(self.spoken[-1], "Press: Test sound")
 
-    def test_trainer_opens_with_nvda_alt_p_and_from_the_tools_menu(self):
+    def submenu_handler(self, label):
+        """The handler bound to the submenu item with this label."""
+        for event, handler, item in self.trainer.menu.bindings:
+            if item.label == label:
+                self.assertEqual(event, self.wx.EVT_MENU)
+                return handler
+        raise AssertionError("No submenu item " + label)
+
+    def test_tools_menu_has_one_accessible_phonetics_submenu(self):
+        menu = self.trainer.menu
+        self.trainer.GlobalPlugin()
+        self.assertEqual([item.label for item in menu.items], ["Accessible P&honetics"])
+        submenu = menu.items[0].submenu
+        self.assertEqual([item and item.label for item in submenu.items],
+            ["&Trainer...", "&User guide", "&Report a problem", None,
+             "Reset trainer &progress..."])
+        # Every item (not the separator) is bound, each to its own item.
+        self.assertEqual([item for _e, _h, item in menu.bindings],
+            [item for item in submenu.items if item is not None])
+
+    def test_trainer_opens_with_nvda_alt_p_and_from_the_submenu(self):
         plugin_class = self.trainer.GlobalPlugin
         self.assertEqual(plugin_class._GlobalPlugin__gestures, {"kb:NVDA+alt+p": "openTrainer"})
         self.assertEqual(plugin_class.scriptCategory, "Accessible Phonetics")
-        menu = self.trainer.menu
         plugin = plugin_class()
-        self.assertEqual([item.label for item in menu.items], ["Accessible Phonetics &trainer..."])
-        event, handler, item = menu.bindings[0]
-        self.assertEqual((event, item), (self.wx.EVT_MENU, menu.items[0]))
         opened = []
         plugin._openTrainer = lambda: opened.append(True)
-        handler(None)
+        self.submenu_handler("&Trainer...")(None)
         plugin.script_openTrainer(None)
         self.assertEqual(opened, [True, True])
         plugin.terminate()
-        self.assertEqual(menu.items, [])
+        self.assertEqual(self.trainer.menu.items, [])
 
     def test_closing_nvda_or_reloading_plugins_lets_go_of_the_trainer(self):
         menu = self.trainer.menu
         plugin = self.trainer.GlobalPlugin()
-        item = menu.items[0]
+        bound = [(event, handler, item) for event, handler, item in menu.bindings]
         destroyed = []
         plugin._frame = types.SimpleNamespace(Destroy=lambda: destroyed.append(True))
         plugin.terminate()
         self.assertEqual(destroyed, [True])
         self.assertIsNone(plugin._frame)
-        self.assertEqual(menu.unbound, [(self.wx.EVT_MENU, plugin._onMenu, item)])
+        self.assertEqual(menu.unbound, bound)
+        self.assertEqual(menu.items, [])
+        # A reload adds exactly one fresh submenu, not a second copy.
+        self.trainer.GlobalPlugin()
+        self.assertEqual(len(menu.items), 1)
+
+    def test_user_guide_opens_the_installed_help_file(self):
+        plugin = self.trainer.GlobalPlugin()
+        guide = ROOT / "addon/doc/en/readme.html"
+        addon = types.SimpleNamespace(getDocFilePath=lambda: str(guide))
+        fake = types.SimpleNamespace(getCodeAddon=lambda: addon)
+        with unittest.mock.patch.dict(sys.modules, {"addonHandler": fake}):
+            self.submenu_handler("&User guide")(None)
+        self.assertEqual(self.trainer.started, [str(guide)])
+        self.assertEqual(self.errors, [])
+
+    def test_user_guide_is_found_even_if_nvda_cannot_say_where_it_is(self):
+        plugin = self.trainer.GlobalPlugin()
+        addon = types.SimpleNamespace(getDocFilePath=lambda: None)
+        fake = types.SimpleNamespace(getCodeAddon=lambda: addon)
+        with unittest.mock.patch.dict(sys.modules, {"addonHandler": fake}):
+            self.submenu_handler("&User guide")(None)
+        self.assertEqual([os.path.normcase(p) for p in self.trainer.started],
+            [os.path.normcase(str(ROOT / "addon/doc/en/readme.html"))])
+
+    def test_report_a_problem_opens_the_issues_page(self):
+        plugin = self.trainer.GlobalPlugin()
+        self.submenu_handler("&Report a problem")(None)
+        self.assertEqual(self.trainer.started,
+            ["https://github.com/humza-rehan/accessible-phonetics/issues"])
+
+    def test_reset_progress_asks_first_and_no_changes_nothing(self):
+        self.trainer.saveProgress({"hardcore": True, "cleared": ["l1", "l2"]})
+        plugin = self.trainer.GlobalPlugin()
+        self.wx.dialogAnswer = self.wx.ID_NO
+        self.submenu_handler("Reset trainer &progress...")(None)
+        parent, message, title, style = self.wx.dialogs[0]
+        self.assertEqual(title, "Reset trainer progress")
+        self.assertTrue(message.startswith("Start the trainer again from Level 1?"))
+        self.assertTrue(style & self.wx.NO_DEFAULT, "Enter must not wipe progress")
+        self.assertEqual(self.trainer.menu.popups, ["pre", "post"])
+        self.assertEqual(self.trainer.loadProgress(), {"hardcore": True, "cleared": ["l1", "l2"]})
+        self.assertEqual(self.spoken, [])
+
+    def test_reset_progress_locks_levels_and_keeps_strictness(self):
+        self.trainer.saveProgress({"hardcore": True, "cleared": ["l1", "l2"]})
+        plugin = self.trainer.GlobalPlugin()
+        self.wx.dialogAnswer = self.wx.ID_YES
+        self.submenu_handler("Reset trainer &progress...")(None)
+        self.assertEqual(self.trainer.loadProgress(), {"hardcore": True, "cleared": []})
+        self.assertEqual(self.spoken, ["Trainer progress reset. Level 1 is ready."])
+
+    def test_reset_progress_updates_an_open_trainer_window(self):
+        plugin = self.trainer.GlobalPlugin()
+        frame = self.menu()
+        frame.progress["cleared"] = [frame.levels[0][0]]
+        frame.selection[0] = 1
+        frame.dead = False
+        plugin._frame = frame
+        self.wx.dialogAnswer = self.wx.ID_YES
+        self.submenu_handler("Reset trainer &progress...")(None)
+        self.assertEqual(frame.progress["cleared"], [])
+        self.assertEqual(frame.selection[0], 0)
+        # The window's next save (say, changing strictness) keeps the reset.
+        frame.strictBox = types.SimpleNamespace(GetSelection=lambda: 1)
+        frame.onStrict(None)
+        self.assertEqual(self.trainer.loadProgress()["cleared"], [])
 
     def test_prompts_wrap_so_low_vision_users_see_all_of_them(self):
         frame = self.frame()

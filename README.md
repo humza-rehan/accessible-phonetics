@@ -54,16 +54,18 @@ To learn the rest, press NVDA+Alt+P to open the trainer, and start with Level 1.
 The NVDA key is usually Insert or Caps Lock.
 
 - NVDA+Alt+I: turn the phonetic keyboard on or off.
-- NVDA+Alt+P: open the trainer (P for practice). It is also in the NVDA menu, under Tools.
+- NVDA+Alt+P: open the trainer (P for practice).
 - NVDA+Alt+F: turn fluent reading on or off.
 - NVDA+Alt+A: switch playback between British and American English.
 - NVDA+Alt+U: free keys that feel stuck (U for unstick). You should rarely need this.
 
+The trainer, the user guide and more are also in the NVDA menu: open it with NVDA+N, then go to Tools, then Accessible Phonetics.
+
 ## The full guide
 
-Read the [full guide as plain text](https://raw.githubusercontent.com/humza-rehan/accessible-phonetics/main/release-docs/ReadMe%20-%20Install%20and%20User%20Guide.txt). It covers the whole keyboard layout, fluent reading, the trainer, American English and solving problems.
+Read the [full guide as plain text](https://raw.githubusercontent.com/humza-rehan/accessible-phonetics/main/release-docs/ReadMe%20-%20Install%20and%20User%20Guide.txt). It covers the whole keyboard layout with a list of every symbol and its key, fluent reading, the trainer, American English and solving problems. There is also a [short symbol list](https://raw.githubusercontent.com/humza-rehan/accessible-phonetics/main/release-docs/ipa-symbols-list.txt).
 
-Once the add-on is installed, the same guide is in NVDA. Open the NVDA menu, then Tools, then Add-on Store. On the Installed add-ons tab, select Accessible Phonetics, open the Actions menu, and choose Help.
+Once the add-on is installed, the same guide is in NVDA. Open the NVDA menu, then Tools, then Accessible Phonetics, and choose User guide.
 
 ## Reporting a problem
 
@@ -77,6 +79,12 @@ To run the tests:
 
 ```
 python -X utf8 -B -m unittest discover -s test -p "test_*_regressions.py"
+```
+
+The user guide is `addon/doc/en/readme.html`. After editing it, run this to remake the plain-text guide and symbol list in the release-docs folder:
+
+```
+python -X utf8 build-docs.py
 ```
 
 To build the add-on, run this in Windows. The file appears in the build folder.

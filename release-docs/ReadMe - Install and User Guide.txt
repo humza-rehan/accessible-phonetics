@@ -25,17 +25,29 @@ Typing and symbol names work with any synthesizer.
 What is in this folder
 
 * The file whose name ends in .nvda-addon: the add-on. This is the only file you need to install.
-* ipa-symbols-list.txt: a list of all the symbols.
+* ipa-symbols-list.txt: a list of all the symbols, with their keys.
 * LICENSE.txt: the licence, GPL version 2.
 
 Part 3: How to install
 
-1. Check your NVDA version. Open the NVDA menu, then Help, then About. If it is older than 2024.4, update it first: NVDA menu, Help, Check for update.
-2. Download the add-on file from https://github.com/humza-rehan/accessible-phonetics/releases/latest. Its name ends in .nvda-addon. If you already have the file, skip this step.
-3. Find the file and press Enter on it.
-4. NVDA asks if you want to install it. Choose Yes, then let NVDA restart.
+First, check your NVDA version. Open the NVDA menu, then Help, then About. If it is older than 2024.4, update it first: NVDA menu, Help, Check for update.
+
+The easiest way to install is the NVDA Add-on Store:
+
+1. Open the NVDA menu with NVDA+N, then go to Tools, then Add-on Store.
+2. On the Available add-ons tab, type "phonetics" in the search box.
+3. Select Accessible Phonetics, open the Actions menu, and choose Install.
+4. Close the Add-on Store, and let NVDA restart.
+
+You can also install it from a file:
+
+1. Download the add-on file from https://github.com/humza-rehan/accessible-phonetics/releases/latest. Its name ends in .nvda-addon. If you already have the file, skip this step.
+2. Find the file and press Enter on it.
+3. NVDA asks if you want to install it. Choose Yes, then let NVDA restart.
 
 That is all. You do not need to change any settings.
+
+To open this guide again later, open the NVDA menu, then Tools, then Accessible Phonetics, and choose User guide.
 
 Part 4: Try it now
 
@@ -52,14 +64,23 @@ Part 5: Main commands
 The NVDA key is usually Insert or Caps Lock.
 
 * NVDA+Alt+I: turn the phonetic keyboard on or off.
-* NVDA+Alt+P: open the trainer (P for practice). It is also in the NVDA menu, under Tools.
+* NVDA+Alt+P: open the trainer (P for practice).
 * NVDA+Alt+F: turn fluent reading on or off.
 * NVDA+Alt+A: switch playback between British and American English.
 * NVDA+Alt+U: free keys that feel stuck (U for unstick). You should rarely need this.
 
 To change these keys, open the NVDA menu, then Preferences, then Input gestures, and look under Accessible Phonetics.
 
-Part 6: The phonetic keyboard
+Part 6: The Accessible Phonetics menu
+
+Open the NVDA menu with NVDA+N, then go to Tools, then Accessible Phonetics. In it you find:
+
+* Trainer: opens the trainer, the same as NVDA+Alt+P.
+* User guide: opens this guide in your web browser.
+* Report a problem: opens the project's issues page on GitHub. See Reporting a problem for other ways.
+* Reset trainer progress: starts the trainer again from Level 1. It asks first, and keeps your strictness setting.
+
+Part 7: The phonetic keyboard
 
 Press NVDA+Alt+I to turn it on or off. While it is on:
 
@@ -79,7 +100,7 @@ One thing to watch
 
 While the keyboard is on, Alt or Control+Alt with a letter can type a symbol instead of doing its usual job. For example, Alt+F does not open the File menu, and Control+Alt+N does not restart NVDA. Turn the keyboard off first.
 
-Part 7: The keyboard layout
+Part 8: The keyboard layout
 
 The keys below work while the phonetic keyboard is on. The symbol is at the end of each line.
 
@@ -142,7 +163,82 @@ These are not extra sounds. They are how books write those vowels when they are 
 
 When you arrow over a plain i or u, NVDA says the ordinary letter, because they are English letters too.
 
-Part 8: Fluent reading
+Part 9: Symbol list
+
+Every symbol the add-on types, grouped by kind of sound, with its key. The first three groups are the 44 sounds of British English. The keys work while the phonetic keyboard is on.
+
+Consonants (24)
+
+* p: P, p, as in pen
+* b: B, b, as in bad
+* t: T, t, as in tea
+* d: D, d, as in dog
+* k: K, k, as in cat
+* g: G, g, as in get
+* m: M, m, as in man
+* n: N, n, as in now
+* ŋ: AltGr+N, eng, as in ring
+* f: F, f, as in fish
+* v: V, v, as in van
+* θ: AltGr+T, theta, as in thin
+* ð: AltGr+D, eth, as in this
+* s: S, s, as in see
+* z: Z, z, as in zoo
+* ʃ: AltGr+S, esh, as in ship
+* ʒ: AltGr+Z, ezh, as in vision
+* h: H, h, as in hat
+* tʃ: AltGr+C, ch sound, as in chair
+* dʒ: J, the jam sound, as in jam
+* l: L, l, as in leg
+* r: R, r, as in red
+* j: Y, the yes sound, as in yes
+* w: W, w, as in wet
+
+Vowels (12)
+
+* iː: Shift+E, long e, as in see
+* ɪ: I, short i, as in sit
+* e: E, e, as in bed
+* æ: A, ash, as in cat
+* ɑː: Shift+A, long ah, as in father
+* ɒ: O, short o, as in hot
+* ɔː: Shift+Q, long aw, as in thought
+* ʊ: Shift+G, short oo, as in good
+* uː: Shift+U, long oo, as in moon
+* ʌ: U, short u, as in cup
+* ɜː: Shift+R, long er, as in bird
+* ə: Shift+X, schwa, as in about
+
+Diphthongs (8)
+
+* eɪ: Shift+D, ay sound, as in day
+* aɪ: Shift+I, eye sound, as in my
+* ɔɪ: Shift+B, oy sound, as in boy
+* aʊ: Shift+C, ow sound, as in now
+* əʊ: Shift+O, oh sound, as in go
+* ɪə: Shift+H, ear sound, as in here
+* eə: Shift+W, air sound, as in hair
+* ʊə: Shift+T, oor sound, as in tour
+
+Stress marks and weak vowels (4)
+
+* ˈ: AltGr+P, primary stress, as in about /əˈbaʊt/, typed before the stressed syllable
+* ˌ: AltGr+L, secondary stress, as in information /ˌɪnfəˈmeɪʃn/, typed before a lightly stressed syllable
+* i: AltGr+I, happy vowel, as in happy /ˈhæpi/
+* u: AltGr+U, thank you vowel, as in thank you /θæŋk ju/
+
+American English additions (8)
+
+* ɛ: AltGr+E, epsilon, as in bed
+* oʊ: AltGr+O, oh sound, as in go
+* ɝ: AltGr+R, stressed schwar, as in bird
+* ɚ: AltGr+X, schwar, as in butter
+* ɾ: AltGr+F, flap, as in writer
+* ʔ: AltGr+G, glottal stop, as in kitten
+* ʍ: AltGr+W, voiceless w, as in which
+* n̩: AltGr+M, syllabic, as in button /bʌʔn̩/, typed after its consonant
+
+Part 10: Fluent reading
 
 Normally, NVDA reads a transcription one symbol at a time. With fluent reading, you hear it as a word. English words on the same line stay normal.
 
@@ -183,9 +279,9 @@ Books and dictionaries do not all write IPA the same way. These all play correct
 * Words joined by a slash or a dash (/ʃɪp/-/ʃiːp/), which play as separate words.
 * Narrower symbols, which play as the nearest sound: ɫ as l, ɐ as short u.
 
-Part 9: The trainer
+Part 11: The trainer
 
-Press NVDA+Alt+P, or open the NVDA menu, then Tools, then Accessible Phonetics trainer.
+Press NVDA+Alt+P, or open the NVDA menu, then Tools, then Accessible Phonetics, then Trainer.
 
 Choose a level with the arrow keys and press Enter. Each level unlocks when you clear the one before it. Your progress is saved automatically.
 
@@ -230,7 +326,7 @@ Keys inside a session
 
 In the guided tour and the key drill, you do not need Enter. Your key is checked after a short pause.
 
-Part 10: American English
+Part 12: American English
 
 Press NVDA+Alt+A to switch playback between British and American English. NVDA says "Playback dialect" and the one you chose. Your choice is remembered.
 
@@ -256,7 +352,7 @@ In American mode, the add-on also understands these:
 * A plain i or u is the vowel of see or zoo when it carries the stress (/ʃi/), and the weak vowel when it does not (/ˈhæpi/).
 * A plain e or o is the vowel of day or go, inside a word that has at least one IPA symbol.
 
-Part 11: Solving problems
+Part 13: Solving problems
 
 * My letters still type normally. Press NVDA+Alt+I and listen for "Phonetic keyboard on". If you press it twice, it turns off again.
 * NVDA says the add-on is not compatible. Your NVDA is older than 2024.4. Update NVDA.
@@ -265,9 +361,9 @@ Part 11: Solving problems
 * I typed one consonant and pressed Space, and no word played. One consonant is not a word. IBM TTS says its name again, and eSpeak plays its sound very quietly.
 * A word such as very, mirror or America has a small break in it. This happens with IBM TTS in British mode, and it is on purpose. Without it, IBM TTS changes the vowel, so that /ˈmeri/ sounds like Mary.
 * The IBM TTS setting "Enable backquote voice tags" was switched off. Older versions of this add-on left it on by mistake, so the add-on switches it off once. If you use voice tags on purpose, turn it back on in NVDA's speech settings. The add-on will not touch it again.
-* I want to start the trainer again from Level 1. Delete the file accessiblePhonetics.json from your NVDA settings folder, which is usually %APPDATA%\nvda.
+* I want to start the trainer again from Level 1. Open the NVDA menu, then Tools, then Accessible Phonetics, and choose Reset trainer progress.
 
-Part 12: Reporting a problem
+Part 14: Reporting a problem
 
 If something goes wrong, the NVDA log helps show why. The add-on writes errors to the log, but never what you type or read.
 
@@ -276,7 +372,21 @@ If something goes wrong, the NVDA log helps show why. The add-on writes errors t
 3. Paste it into an email or a text file.
 4. Send it to Humza Rehan at humzarehan56@gmail.com with a short note. Say which program you were in, whether the phonetic keyboard was on, and which keys you pressed.
 
-Part 13: Credits and licence
+If you have a GitHub account, you can instead open an issue on the project page (https://github.com/humza-rehan/accessible-phonetics/issues) and paste the log there.
+
+Part 15: What's new
+
+Version 3.1
+
+* A new Accessible Phonetics menu, under Tools in the NVDA menu, with the trainer, this guide, a link for reporting problems, and a way to reset trainer progress.
+* This guide now has a full symbol list, with the key for each symbol.
+* This guide now explains how to install from the Add-on Store.
+
+Version 3.0
+
+* First release in the NVDA Add-on Store.
+
+Part 16: Credits and licence
 
 Accessible Phonetics is by Humza Rehan, 2026. Thanks to NV Access and the NVDA project, which this add-on is built on.
 

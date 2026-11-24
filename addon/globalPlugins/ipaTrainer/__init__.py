@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
 # Accessible Phonetics trainer: audio-first curriculum for learning
 # the Modern IPA keyboard and exam-style transcription, run entirely inside
-# NVDA as an accessible wx window. Open with NVDA+Alt+P, or from NVDA's Tools
-# menu. (NVDA+Alt+J, K, L and T are NVDA's own braille commands.)
+# NVDA as an accessible wx window. Open with NVDA+Alt+P, or from the
+# Accessible Phonetics submenu in NVDA's Tools menu, which also opens the user
+# guide, the issues page, and resets trainer progress.
+# (NVDA+Alt+J, K, L and T are NVDA's own braille commands.)
 #
 # While a session window is in front, the trainer switches the phonetic
 # keyboard itself - on for questions answered in IPA, off for listening
@@ -44,6 +46,12 @@ from globalPlugins import ipaPlayback
 from globalPlugins.ipaTypingEcho import PHONEME_NAMES
 
 PROGRESS_FILE = "accessiblePhonetics.json"
+
+ISSUES_URL = "https://github.com/humza-rehan/accessible-phonetics/issues"
+
+RESET_QUESTION = ("Start the trainer again from Level 1? "
+	"Every level you have cleared will be locked again. "
+	"Your strictness setting is kept.")
 
 # Width (pixels) at which a prompt wraps on screen, so low-vision users see all of it.
 PROMPT_WRAP = 480
@@ -278,8 +286,35 @@ def saveProgress(progress):
 	try:
 		with open(_progressPath(), "w", encoding="utf-8") as f:
 			json.dump(progress, f)
+		return True
 	except Exception:
 		log.error("ipaTrainer: could not save progress", exc_info=True)
+		return False
+
+def resetProgress():
+	"""Lock every level again but keep the strictness choice. True on success."""
+	progress = loadProgress()
+	progress["cleared"] = []
+	return saveProgress(progress)
+
+
+# --------------------------------------------------------------------------
+# User guide
+# --------------------------------------------------------------------------
+
+def userGuidePath():
+	"""The installed user guide, in the user's language where there is one."""
+	try:
+		import addonHandler
+		path = addonHandler.getCodeAddon().getDocFilePath()
+		if path and os.path.isfile(path):
+			return path
+	except Exception:
+		log.error("ipaTrainer: NVDA could not find the user guide", exc_info=True)
+	# This file is globalPlugins/ipaTrainer/__init__.py inside the add-on.
+	path = os.path.abspath(os.path.join(os.path.dirname(__file__),
+		os.pardir, os.pardir, "doc", "en", "readme.html"))
+	return path if os.path.isfile(path) else None
 
 
 # --------------------------------------------------------------------------
@@ -782,27 +817,50 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 	scriptCategory = "Accessible Phonetics"
 
+	# The submenu in NVDA's Tools menu: (label, help text, handler name).
+	# P is taken in Tools by the Python console, hence P&honetics.
+	SUBMENU_LABEL = "Accessible P&honetics"
+	SUBMENU_ITEMS = (
+		("&Trainer...", "Open the Accessible Phonetics trainer", "_onMenu"),
+		("&User guide", "Open the Accessible Phonetics user guide", "_onUserGuide"),
+		("&Report a problem", "Open the Accessible Phonetics issues page on GitHub", "_onReport"),
+		(None, None, None),   # separator
+		("Reset trainer &progress...", "Start the trainer again from Level 1", "_onResetProgress"),
+	)
+
 	def __init__(self, *args, **kwargs):
 		super().__init__(*args, **kwargs)
 		self._frame = None
-		self._menuItem = None
+		self._menuItem = None    # the submenu's entry in the Tools menu
+		self._menuBindings = []  # (handler, item) pairs bound on the tray icon
 		try:
 			sysTrayIcon = gui.mainFrame.sysTrayIcon
-			self._menuItem = sysTrayIcon.toolsMenu.Append(wx.ID_ANY,
-				"Accessible Phonetics &trainer...", "Open the Accessible Phonetics trainer")
-			sysTrayIcon.Bind(wx.EVT_MENU, self._onMenu, self._menuItem)
+			submenu = wx.Menu()
+			for label, helpText, handlerName in self.SUBMENU_ITEMS:
+				if label is None:
+					submenu.AppendSeparator()
+					continue
+				item = submenu.Append(wx.ID_ANY, label, helpText)
+				handler = getattr(self, handlerName)
+				sysTrayIcon.Bind(wx.EVT_MENU, handler, item)
+				self._menuBindings.append((handler, item))
+			self._menuItem = sysTrayIcon.toolsMenu.AppendSubMenu(submenu,
+				self.SUBMENU_LABEL, "Accessible Phonetics trainer, user guide and help")
 		except Exception:
-			log.error("ipaTrainer: could not add the Tools menu item", exc_info=True)
+			log.error("ipaTrainer: could not add the Tools submenu", exc_info=True)
 
 	def terminate(self, *args, **kwargs):
-		if self._menuItem is not None:
-			try:
-				sysTrayIcon = gui.mainFrame.sysTrayIcon
-				sysTrayIcon.Unbind(wx.EVT_MENU, handler=self._onMenu, source=self._menuItem)
-				sysTrayIcon.toolsMenu.Remove(self._menuItem)
-			except Exception:
-				pass
-			self._menuItem = None
+		try:
+			sysTrayIcon = gui.mainFrame.sysTrayIcon
+			for handler, item in self._menuBindings:
+				sysTrayIcon.Unbind(wx.EVT_MENU, handler=handler, source=item)
+			if self._menuItem is not None:
+				# Destroys the submenu with its entry, so a plugin reload adds one fresh copy.
+				sysTrayIcon.toolsMenu.DestroyItem(self._menuItem)
+		except Exception:
+			pass
+		self._menuBindings = []
+		self._menuItem = None
 		# A window left open would keep hold of the keyboard after plugins reload.
 		if self._frame:
 			try:
@@ -814,6 +872,56 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 	def _onMenu(self, event):
 		self._openTrainer()
+
+	def _onUserGuide(self, event):
+		path = userGuidePath()
+		try:
+			if not path:
+				raise FileNotFoundError("readme.html")
+			os.startfile(path)
+		except Exception:
+			log.error("ipaTrainer: could not open the user guide", exc_info=True)
+			ui.message("Could not open the user guide. See the NVDA log.")
+
+	def _onReport(self, event):
+		try:
+			os.startfile(ISSUES_URL)
+		except Exception:
+			log.error("ipaTrainer: could not open the issues page", exc_info=True)
+			ui.message("Could not open the web page. The address is " + ISSUES_URL)
+
+	def _confirmReset(self):
+		"""Ask before wiping progress. No is the default, so Enter is safe."""
+		gui.mainFrame.prePopup()
+		try:
+			dialog = wx.MessageDialog(gui.mainFrame, RESET_QUESTION,
+				"Reset trainer progress", wx.YES_NO | wx.NO_DEFAULT | wx.ICON_WARNING)
+			try:
+				return dialog.ShowModal() == wx.ID_YES
+			finally:
+				dialog.Destroy()
+		finally:
+			gui.mainFrame.postPopup()
+
+	def _onResetProgress(self, event):
+		try:
+			if not self._confirmReset():
+				return
+		except Exception:
+			log.error("ipaTrainer: could not ask about resetting progress", exc_info=True)
+			return
+		if not resetProgress():
+			ui.message("Could not reset trainer progress. See the NVDA log.")
+			return
+		# An open trainer window must not save its old progress back over the reset.
+		if self._frame:
+			try:
+				self._frame.progress["cleared"] = []
+				self._frame.levelList.Set(self._frame._levelChoices())
+				self._frame.levelList.SetSelection(0)
+			except RuntimeError:
+				self._frame = None   # window was closed and destroyed
+		ui.message("Trainer progress reset. Level 1 is ready.")
 
 	def _openTrainer(self):
 		try:
