@@ -250,6 +250,7 @@ Keys while it is on
 
 * Up Arrow and Down Arrow: read the whole line.
 * Control+Left Arrow and Control+Right Arrow: read one word.
+* Control+Up Arrow and Control+Down Arrow: read the paragraph you land on.
 * Page Up, Page Down, Control+Home and Control+End: read the line you land on.
 * Say all from the caret: NVDA+Down Arrow, or NVDA+A on the laptop layout.
 * Say all from the review cursor: Numpad Plus, or NVDA+Shift+A on the laptop layout.
@@ -375,6 +376,10 @@ If something goes wrong, the NVDA log helps show why. The add-on writes errors t
 If you have a GitHub account, you can instead open an issue on the project page (https://github.com/humza-rehan/accessible-phonetics/issues) and paste the log there.
 
 Part 15: What's new
+
+Version 3.1.1
+
+* Fluent reading now works when you move by paragraph with Control+Up Arrow and Control+Down Arrow, whatever your paragraph style setting in NVDA.
 
 Version 3.1
 

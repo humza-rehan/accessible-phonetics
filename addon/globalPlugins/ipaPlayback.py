@@ -1106,6 +1106,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		"kb:downArrow": "fluentLine",
 		"kb:control+leftArrow": "fluentWord",
 		"kb:control+rightArrow": "fluentWord",
+		"kb:control+upArrow": "fluentParagraph",
+		"kb:control+downArrow": "fluentParagraph",
 		# Any other navigation that lands on a line reads it fluently too.
 		"kb:control+home": "fluentLine",
 		"kb:control+end": "fluentLine",
@@ -1138,13 +1140,15 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	script_toggleFluent.__doc__ = "Toggle fluent phonetic reading of lines and words while navigating"
 
 	@staticmethod
-	def _nativeScript(gesture, obj):
+	def _nativeScript(gesture, obj, keepCaretScripts=False):
 		"""NVDA's own script for this key, when it must run instead of the
 		fluent caret read: browse mode's navigation, and any application- or
 		control-specific script (Excel's cell navigation, PowerPoint's slide
 		navigation, Outlook's address book, IME candidate lists...). NVDA's
 		generic caret movement in editable text (scripts named caret_...) is
-		exactly what fluent reading replaces, so that never counts.
+		exactly what fluent reading replaces, so that never counts - except for
+		paragraphs (keepCaretScripts): only NVDA's own paragraph script knows the
+		user's paragraph style setting, so it moves and fluent reading speaks.
 
 		Looked up in the same order NVDA itself uses after the global plugins:
 		application, browse mode, focused control, then ancestors whose script
@@ -1159,7 +1163,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				return None
 
 		def ownScript(script):
-			if getattr(script, "__name__", "").startswith("script_caret_"):
+			if not keepCaretScripts and getattr(script, "__name__", "").startswith("script_caret_"):
 				return None   # generic caret movement: fluent reading's job
 			return script
 
@@ -1184,7 +1188,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				return ownScript(script)
 		return None
 
-	def _runOriginal(self, gesture, obj):
+	def _runOriginal(self, gesture, obj, paragraph=False):
 		"""Run NVDA's own script for this key, if it has one that must win,
 		replacing only the IPA speech it produces. Returns True if it ran.
 
@@ -1192,11 +1196,23 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		selection. Reading the focused object afterwards loses that virtual
 		cursor (and can read an entirely different control). The scoped hook
 		uses the exact range the native script is about to announce.
+
+		With NVDA's paragraph style set to single or multi line break, its
+		paragraph scripts speak the paragraph as a series of messages instead.
+		Those are held while the script runs, then spoken as one fluent
+		utterance if they hold IPA, or replayed exactly as they were if not.
 		"""
-		script = self._nativeScript(gesture, obj)
+		script = self._nativeScript(gesture, obj, keepCaretScripts=paragraph)
 		if script is None:
 			return False
 		original = speech.speakTextInfo
+		originalMessage = speech.speakMessage
+		heldMessages = []
+
+		def heldMessage(*args, **kwargs):
+			heldMessages.append((args, kwargs))
+
+		holdMessages = paragraph and "aragraph" in getattr(script, "__name__", "")
 
 		def fluentTextInfo(info, *args, **kwargs):
 			# speakTextInfo(info, useCache, formatConfig, unit, reason, ...)
@@ -1212,16 +1228,39 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			return original(info, *args, **kwargs)
 
 		speech.speakTextInfo = fluentTextInfo
+		if holdMessages:
+			speech.speakMessage = heldMessage
 		try:
 			script(gesture)
 		finally:
 			speech.speakTextInfo = original
+			if holdMessages:
+				speech.speakMessage = originalMessage
+				self._speakHeldMessages(heldMessages, originalMessage)
 		return True
 
-	def _navRead(self, gesture, unit):
+	def _speakHeldMessages(self, heldMessages, speakMessage):
+		"""Speak what a paragraph script said: fluently when it holds IPA,
+		otherwise exactly as NVDA would have."""
+		texts = [args[0] for args, kwargs in heldMessages
+			if args and isinstance(args[0], str)]
+		joined = u" ".join(texts)
+		try:
+			if (self._fluent and texts and len(texts) == len(heldMessages)
+					and isSpeechEnabled() and containsIpa(joined)
+					and currentBackend() is not None):
+				speech.cancelSpeech()
+				if speakFluentText(joined):
+					return
+		except Exception as error:
+			log.debugWarning("ipaPlayback: paragraph playback failed (%s)" % type(error).__name__)
+		for args, kwargs in heldMessages:
+			speakMessage(*args, **kwargs)
+
+	def _navRead(self, gesture, unit, paragraph=False):
 		self._stopSayAll()
 		obj = api.getFocusObject()
-		if self._runOriginal(gesture, obj):
+		if self._runOriginal(gesture, obj, paragraph=paragraph):
 			return
 		bookmark = self._caretBookmark()
 		gesture.send()
@@ -1257,6 +1296,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 	def script_fluentWord(self, gesture):
 		self._navRead(gesture, textInfos.UNIT_WORD)
+
+	def script_fluentParagraph(self, gesture):
+		self._navRead(gesture, textInfos.UNIT_PARAGRAPH, paragraph=True)
 
 	# ----- fluent selection ---------------------------------------------------
 	# NVDA announces a selection change by calling speech.speakSelectionChange,

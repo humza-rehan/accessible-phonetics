@@ -143,11 +143,13 @@ class PlaybackRegressions(unittest.TestCase):
             getState=lambda: self.state,
             speakTextInfo=self.normalSpeech,
             speakSelectionChange=lambda *a, **kw: self.normal.append(("selection", a, kw)),
+            speakMessage=lambda *a, **kw: self.normal.append(("speakMessage", a, kw)),
             cancelSpeech=lambda: None,
             clearTypedWordBuffer=lambda: self.follow.append("typed word"),
             speechCanceled=Action(),
         )
         self.originalSpeech = self.speech.speakTextInfo
+        self.originalMessage = self.speech.speakMessage
         self.modules = {
             "globalPluginHandler": NS(GlobalPlugin=BasePlugin),
             "synthDriverHandler": NS(getSynth=lambda: self.synth, synthDoneSpeaking=Action()),
@@ -160,7 +162,8 @@ class PlaybackRegressions(unittest.TestCase):
                 setReviewPosition=self.setReview,
                 isCursorManager=lambda obj: isinstance(obj, Document),
             ),
-            "textInfos": NS(POSITION_CARET="caret", UNIT_LINE="line", UNIT_WORD="word"),
+            "textInfos": NS(POSITION_CARET="caret", UNIT_LINE="line", UNIT_WORD="word",
+                            UNIT_PARAGRAPH="paragraph"),
             "ui": NS(message=lambda text: self.normal.append(("message", text))),
             "wx": NS(
                 CallLater=lambda delay, fn, *a: self.later.append((fn, a)),
@@ -1225,6 +1228,115 @@ class PlaybackRegressions(unittest.TestCase):
         self.plugin.script_fluentLine(self.gesture)
         self.assertEqual(self.nativeCalls, ["sent"])
         self.assertEqual(len(self.later), 1)
+
+    # ----- moving by paragraph (Control+Up and Control+Down) -----
+    # Reported on the AudioGames forum, 24 November 2026: fluent reading did not
+    # work when moving by paragraph, because those keys were never bound.
+
+    def test_paragraph_keys_are_bound_while_fluent_reading_is_on(self):
+        for key in ("kb:control+upArrow", "kb:control+downArrow"):
+            with self.subTest(key=key):
+                self.assertEqual(self.plugin.FLUENT_GESTURES[key], "fluentParagraph")
+
+    def test_editable_paragraph_uses_nvdas_own_script_and_speaks_fluently(self):
+        # NVDA's own paragraph script must move the caret: only it knows the
+        # user's paragraph style setting.
+        info = Range(self.doc, 0)
+        ran = []
+        def script_caret_nextParagraph(gesture):
+            ran.append(gesture)
+            self.speech.speakTextInfo(info, unit="paragraph", reason="caret")
+        self.focus = NS(treeInterceptor=None, appModule=NS(getScript=lambda g: None),
+                        getScript=lambda g: script_caret_nextParagraph)
+        gesture = NS(send=lambda: self.fail("NVDA's paragraph script must move the caret"))
+        self.plugin.script_fluentParagraph(gesture)
+        self.assertEqual(ran, [gesture])
+        self.assertEqual(len(self.raw), 1)
+        self.assertIn("`[.S1Ip]", self.raw[0][0])
+        self.assertEqual(self.normal, [])
+        self.assertEqual(self.later, [])
+        self.assertIs(self.speech.speakTextInfo, self.originalSpeech)
+        self.assertIs(self.speech.speakMessage, self.originalMessage)
+
+    def test_line_break_paragraph_style_messages_become_one_fluent_utterance(self):
+        # With paragraph style set to single or multi line break, NVDA speaks
+        # the paragraph as a series of messages, one per sentence chunk.
+        def script_caret_nextParagraph(gesture):
+            self.speech.speakMessage("The word ship is")
+            self.speech.speakMessage("ʃɪp.")
+        self.focus = NS(treeInterceptor=None, appModule=NS(getScript=lambda g: None),
+                        getScript=lambda g: script_caret_nextParagraph)
+        self.plugin.script_fluentParagraph(self.gesture)
+        self.assertEqual(len(self.raw), 1)
+        self.assertIn("ship", self.raw[0][0])
+        self.assertIn("`[.S1Ip]", self.raw[0][0])
+        self.assertEqual(self.normal, [])
+        self.assertIs(self.speech.speakMessage, self.originalMessage)
+
+    def test_browse_mode_paragraph_messages_are_also_fluent(self):
+        def script_moveByParagraph_forward(gesture):
+            self.speech.speakMessage("kæt")
+        self.doc.getScript = lambda g: script_moveByParagraph_forward
+        self.plugin.script_fluentParagraph(self.gesture)
+        self.assertEqual(len(self.raw), 1)
+        self.assertIn("k1At", self.raw[0][0])
+        self.assertEqual(self.normal, [])
+
+    def test_plain_or_unsupported_paragraph_messages_are_replayed_exactly(self):
+        for text, synth, fluent in (("plain English", self.synth, True),
+                                    ("ʃɪp", NS(name="oneCore"), True),
+                                    ("ʃɪp", self.synth, False)):
+            with self.subTest(text=text, synth=synth.name, fluent=fluent):
+                self.normal.clear()
+                self.raw.clear()
+                self.synth = synth
+                self.plugin._fluent = fluent
+                def script_moveByParagraph_back(gesture):
+                    self.speech.speakMessage(text, priority="next")
+                    self.speech.speakMessage("no previous paragraph")
+                self.doc.getScript = lambda g: script_moveByParagraph_back
+                self.plugin._runOriginal(self.gesture, self.focus, paragraph=True)
+                self.assertEqual(self.normal, [
+                    ("speakMessage", (text,), {"priority": "next"}),
+                    ("speakMessage", ("no previous paragraph",), {})])
+                self.assertEqual(self.raw, [])
+                self.assertIs(self.speech.speakMessage, self.originalMessage)
+
+    def test_paragraph_messages_are_replayed_when_nvdas_script_fails(self):
+        def script_moveByParagraph_forward(gesture):
+            self.speech.speakMessage("plain English")
+            raise RuntimeError("native paragraph failure")
+        self.doc.getScript = lambda g: script_moveByParagraph_forward
+        with self.assertRaises(RuntimeError):
+            self.plugin.script_fluentParagraph(self.gesture)
+        self.assertEqual(self.normal, [("speakMessage", ("plain English",), {})])
+        self.assertIs(self.speech.speakMessage, self.originalMessage)
+        self.assertIs(self.speech.speakTextInfo, self.originalSpeech)
+
+    def test_other_scripts_on_paragraph_keys_speak_messages_at_once(self):
+        # Excel moves to the edge of a data region on Control+Up/Down; its
+        # messages must not be held or reordered.
+        order = []
+        def script_changeSelection(gesture):
+            self.speech.speakMessage("ʃɪp")
+            order.append(len(self.normal))
+        self.focus = NS(treeInterceptor=None, appModule=None,
+                        getScript=lambda g: script_changeSelection)
+        self.plugin.script_fluentParagraph(self.gesture)
+        self.assertEqual(order, [1])
+        self.assertEqual(self.raw, [])
+
+    def test_paragraph_without_nvda_script_reads_the_paragraph_after_the_key(self):
+        self.focus = NS(treeInterceptor=None, appModule=None, getScript=lambda g: None)
+        read = []
+        self.plugin._readCaretUnit = read.append
+        self.caret = NS(makeTextInfo=lambda position: NS(bookmark="same"))
+        self.plugin.script_fluentParagraph(self.gesture)
+        self.assertEqual(self.nativeCalls, ["sent"])
+        while self.later:
+            fn, args = self.later.pop()
+            fn(*args)
+        self.assertEqual(read, ["paragraph"])
 
     def test_speech_off_during_reading_stops_before_moving(self):
         self.plugin.script_fluentSayAll(self.gesture)
