@@ -67,6 +67,14 @@ Read the [full guide as plain text](https://raw.githubusercontent.com/humza-reha
 
 Once the add-on is installed, the same guide is in NVDA. Open the NVDA menu, then Tools, then Accessible Phonetics, and choose User guide.
 
+## Support the project
+
+Accessible Phonetics is free, and it stays free for everyone. Humza builds it alone and unpaid, with the help of Claude, an AI tool. That subscription, about 120 dollars a month, is the project's main cost.
+
+The most requested feature is full IPA, beyond English, and it is what Humza would most like to work on next. It is not a promise: how much of the IPA you can hear depends on what each speech synthesizer can pronounce, and the add-on cannot change that.
+
+If you would like to help, you can [support Humza on Patreon](https://www.patreon.com/humzarehan). Sharing the add-on with a blind student or teacher helps too.
+
 ## Reporting a problem
 
 Email Humza Rehan at [humzarehan56@gmail.com](mailto:humzarehan56@gmail.com), or [open an issue](https://github.com/humza-rehan/accessible-phonetics/issues) here. Say which program you were in, whether the phonetic keyboard was on, and which keys you pressed. The full guide explains how to copy the NVDA log, which helps show what went wrong.

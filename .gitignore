@@ -2,6 +2,7 @@
 # output and other people's files, so everything stays out unless it is listed here.
 /*
 !/.gitattributes
+!/.github/
 !/.gitignore
 !/LICENSE
 !/README.md
